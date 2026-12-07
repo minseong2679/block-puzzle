@@ -1,0 +1,121 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top, #1e2440, #0b0d18);
+  color: #e8ebff;
+  font-family: "Segoe UI", "Malgun Gothic", sans-serif;
+  padding: 16px;
+}
+
+.game {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.board-wrap {
+  position: relative;
+  border: 3px solid #3a4270;
+  border-radius: 8px;
+  box-shadow: 0 0 30px rgba(90, 110, 255, 0.25);
+  line-height: 0;
+}
+
+#board {
+  background: #0f1222;
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: rgba(8, 10, 20, 0.82);
+  text-align: center;
+  line-height: 1.4;
+  padding: 20px;
+}
+.overlay.hidden { display: none; }
+.overlay h1 { font-size: 1.7rem; letter-spacing: 1px; }
+.overlay p { color: #aab2e0; }
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  background: #5b6cff;
+  color: #fff;
+  padding: 10px 26px;
+  font-weight: 600;
+  transition: background 0.15s, transform 0.1s;
+}
+button:hover { background: #7584ff; }
+button:active { transform: scale(0.96); }
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 170px;
+}
+
+.panel {
+  background: #151a30;
+  border: 1px solid #2c3358;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.panel h2 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: #8b93c4;
+  margin-bottom: 6px;
+}
+.panel canvas { display: block; margin: 0 auto; }
+
+.stats div {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+}
+.stats span { color: #8b93c4; }
+.stats strong { font-variant-numeric: tabular-nums; }
+
+.keys ul { list-style: none; font-size: 0.85rem; line-height: 1.9; }
+kbd {
+  display: inline-block;
+  background: #262d50;
+  border: 1px solid #3a4270;
+  border-radius: 4px;
+  padding: 0 5px;
+  font-size: 0.75rem;
+  margin-right: 2px;
+  line-height: 1.5;
+}
+
+.touch { display: none; }
+
+@media (max-width: 560px) {
+  .side { width: 100%; flex-direction: row; flex-wrap: wrap; }
+  .side .panel { flex: 1 1 45%; }
+  .keys { display: none; }
+  .touch {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    width: 100%;
+  }
+  .touch button { padding: 14px 0; font-size: 1.2rem; }
+}
